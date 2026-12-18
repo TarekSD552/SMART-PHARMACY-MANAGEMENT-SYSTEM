@@ -1,5 +1,5 @@
 {
-    "buildCommand": "composer install --no-dev --optimize-autoloader --no-interaction && npm run build",
+    "buildCommand": "npm run build",
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
