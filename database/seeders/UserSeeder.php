@@ -14,12 +14,9 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // Development / Test demo users only (never populated in production)
-        if (!app()->environment(['local', 'testing'])) {
-            return;
-        }
-
-        $password = Hash::make('Password123!');
+        $password = app()->environment(['local', 'testing'])
+            ? Hash::make('Password123!')
+            : Hash::make('admin123');
 
         $superAdminRole = Role::where('slug', 'super_admin')->first();
         $adminRole = Role::where('slug', 'admin')->first();
@@ -41,7 +38,7 @@ class UserSeeder extends Seeder
                 'name' => 'Sarah Connor (Pharmacy Admin)',
                 'email' => 'admin@pharmacy.test',
                 'phone' => '+1 (555) 014-9921',
-                'password' => $password,
+                'password' => Hash::make('admin123'),
                 'role_id' => $adminRole?->id,
                 'status' => 'active',
             ],

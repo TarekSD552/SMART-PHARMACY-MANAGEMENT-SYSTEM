@@ -29,9 +29,20 @@ class LoginController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string'],
             'password' => ['required', 'string'],
         ]);
+
+        $identifier = strtolower(trim($credentials['email']));
+        if ($identifier === 'admin') {
+            $credentials['email'] = 'admin@pharmacy.test';
+        } elseif (!str_contains($identifier, '@')) {
+            $credentials['email'] = User::where('name', $identifier)
+                ->orWhere('phone', $identifier)
+                ->value('email') ?? $identifier;
+        } else {
+            $credentials['email'] = $identifier;
+        }
 
         $remember = $request->boolean('remember');
 

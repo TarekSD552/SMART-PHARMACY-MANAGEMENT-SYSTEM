@@ -25,11 +25,11 @@
         @csrf
 
         <div class="mb-3">
-            <label for="email" class="form-label">Work Email / Staff ID</label>
+            <label for="email" class="form-label">Username / Email / Staff ID</label>
             <div class="input-group">
                 <span class="input-group-text bg-body-tertiary border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
-                <input id="email" type="email" class="form-control border-start-0 ps-1 @error('email') is-invalid @enderror" 
-                       name="email" value="{{ old('email', app()->environment(['local', 'testing']) ? 'superadmin@pharmacy.test' : '') }}" required autocomplete="email" autofocus placeholder="staff@pharmacy.com">
+                <input id="email" type="text" class="form-control border-start-0 ps-1 @error('email') is-invalid @enderror"
+                       name="email" value="{{ old('email') }}" required autocomplete="username" autofocus placeholder="admin">
             </div>
             @error('email')
                 <div class="text-danger small mt-1"><i class="bi bi-exclamation-circle me-1"></i>{{ $message }}</div>
