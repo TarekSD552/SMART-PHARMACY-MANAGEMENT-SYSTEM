@@ -1,0 +1,2047 @@
+/* ==========================================================================
+   SMART PHARMACY MANAGEMENT SYSTEM
+   GLOBAL PREMIUM MULTI-COLOR 3D UI & DYNAMIC HOVER COLOR SYSTEM
+   Phase 1 Complete Enhancement
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Healthcare / Enterprise Color Palette Tokens */
+    --color-blue: #0284c7;
+    --color-cyan: #06b6d4;
+    --color-teal: #0d9488;
+    --color-emerald: #10b981;
+    --color-green: #16a34a;
+    --color-indigo: #4f46e5;
+    --color-purple: #7c3aed;
+    --color-violet: #8b5cf6;
+    --color-amber: #f59e0b;
+    --color-orange: #f97316;
+    --color-rose: #f43f5e;
+    --color-red: #ef4444;
+    --color-crimson: #e11d48;
+
+    /* Layout Dimensions */
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 82px;
+    --navbar-height: 72px;
+    --transition-fast: 0.16s ease;
+    --transition-base: 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-color: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Rounded Corners System */
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-xl: 28px;
+    --radius-pill: 9999px;
+
+    /* --------------------------------------------------------------------------
+       LIGHT THEME (Soft 3D Pastel Canvas)
+       -------------------------------------------------------------------------- */
+    --bs-body-font-family: var(--font-sans);
+    --app-bg: #edf2f9;
+    --app-bg-gradient: radial-gradient(at 8% 12%, rgba(2, 132, 199, 0.09) 0px, transparent 45%),
+                       radial-gradient(at 92% 10%, rgba(13, 148, 136, 0.08) 0px, transparent 40%),
+                       radial-gradient(at 50% 85%, rgba(124, 58, 237, 0.05) 0px, transparent 50%),
+                       #edf2f9;
+
+    --card-bg: #ffffff;
+    --card-bg-subtle: #f8fafc;
+    --card-border-outer: rgba(203, 213, 225, 0.65);
+    --card-border-hover: rgba(2, 132, 199, 0.45);
+
+    --navbar-bg: rgba(255, 255, 255, 0.88);
+    --navbar-border: rgba(226, 232, 240, 0.85);
+    --sidebar-bg: #ffffff;
+    --sidebar-border: rgba(226, 232, 240, 0.85);
+    --sidebar-text: #475569;
+    --sidebar-text-muted: #94a3b8;
+    --sidebar-hover-bg: #f8fafc;
+    --sidebar-hover-text: #0f172a;
+    --sidebar-active-bg: linear-gradient(90deg, rgba(2, 132, 199, 0.12) 0%, rgba(2, 132, 199, 0.02) 100%);
+    --sidebar-active-text: #0284c7;
+    --sidebar-active-border: #0284c7;
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
+
+    --table-header-bg: #f8fafc;
+    --table-hover-bg: rgba(2, 132, 199, 0.035);
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+
+    /* Base 3D Shadows */
+    --shadow-3d-sm: 0 4px 10px -2px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 #ffffff;
+    --shadow-3d-card: 0 16px 32px -6px rgba(15, 23, 42, 0.07),
+                      0 4px 12px -2px rgba(15, 23, 42, 0.03),
+                      inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+    --shadow-3d-hover: 0 26px 48px -8px rgba(15, 23, 42, 0.14),
+                       0 8px 18px -4px rgba(15, 23, 42, 0.04),
+                       inset 0 1px 1px 0 #ffffff;
+    --dropdown-shadow: 0 24px 50px -10px rgba(15, 23, 42, 0.16), 0 8px 20px -4px rgba(15, 23, 42, 0.06);
+    --modal-shadow: 0 35px 70px -15px rgba(15, 23, 42, 0.25), 0 10px 25px -5px rgba(15, 23, 42, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   DARK THEME (Enterprise Layered Navy & Slate)
+   -------------------------------------------------------------------------- */
+[data-bs-theme="dark"] {
+    --app-bg: #090e1a;
+    --app-bg-gradient: radial-gradient(at 10% 12%, rgba(14, 165, 233, 0.11) 0px, transparent 40%),
+                       radial-gradient(at 88% 85%, rgba(16, 185, 129, 0.08) 0px, transparent 45%),
+                       radial-gradient(at 50% 50%, rgba(124, 58, 237, 0.06) 0px, transparent 50%),
+                       #090e1a;
+
+    --card-bg: #10192e;
+    --card-bg-subtle: #14203b;
+    --card-border-outer: rgba(30, 41, 59, 0.9);
+    --card-border-hover: rgba(56, 189, 248, 0.5);
+
+    --navbar-bg: rgba(16, 25, 46, 0.9);
+    --navbar-border: rgba(30, 41, 59, 0.85);
+    --sidebar-bg: #0c1424;
+    --sidebar-border: rgba(30, 41, 59, 0.85);
+    --sidebar-text: #94a3b8;
+    --sidebar-text-muted: #64748b;
+    --sidebar-hover-bg: #16223d;
+    --sidebar-hover-text: #f8fafc;
+    --sidebar-active-bg: linear-gradient(90deg, rgba(2, 132, 199, 0.25) 0%, rgba(2, 132, 199, 0.05) 100%);
+    --sidebar-active-text: #38bdf8;
+    --sidebar-active-border: #38bdf8;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+
+    --table-header-bg: #131e36;
+    --table-hover-bg: rgba(56, 189, 248, 0.04);
+    --input-bg: #0d1527;
+    --input-border: #1e293b;
+
+    --shadow-3d-sm: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.06);
+    --shadow-3d-card: 0 18px 36px -6px rgba(0, 0, 0, 0.58),
+                      0 4px 14px rgba(0, 0, 0, 0.4),
+                      inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+    --shadow-3d-hover: 0 28px 52px -8px rgba(0, 0, 0, 0.7),
+                       0 8px 22px rgba(0, 0, 0, 0.5),
+                       inset 0 1px 1px 0 rgba(255, 255, 255, 0.16);
+    --dropdown-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.75);
+    --modal-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.85);
+}
+
+/* Base Body Resets */
+body {
+    background-color: var(--app-bg);
+    background-image: var(--app-bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--transition-smooth), color var(--transition-smooth);
+}
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ==========================================================================
+   CARD VARIANTS ARCHITECTURE (4 REUSABLE VARIANTS)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   BASE 3D CARD / PANEL FOUNDATION
+   -------------------------------------------------------------------------- */
+.pharmacy-card,
+.panel-3d,
+.card-3d,
+.card-variant-a,
+.card-variant-b,
+.card-variant-c,
+.card-variant-d {
+    position: relative;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3d-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+    overflow: hidden;
+    border: 1px solid var(--card-border-outer);
+}
+
+/* Floating Lift */
+.card-hover-lift:hover,
+.pharmacy-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-3d-hover);
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT A — SOFT TINT MULTI-COLOR CARD (WITH DYNAMIC HOVER TRANSFORMATION)
+   -------------------------------------------------------------------------- */
+.card-variant-a,
+.card-soft-tint {
+    position: relative;
+    background-color: var(--card-bg);
+    z-index: 1;
+}
+
+/* Normal Gradient Layer (::before) */
+.card-variant-a::before,
+.card-soft-tint::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: var(--mc-normal-bg);
+    opacity: 1;
+    transition: opacity var(--transition-color);
+    pointer-events: none;
+}
+
+/* Dynamic Hover Complementary Gradient Layer (::after) */
+.card-variant-a::after,
+.card-soft-tint::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: var(--mc-hover-bg);
+    opacity: 0;
+    transition: opacity var(--transition-color);
+    pointer-events: none;
+}
+
+.card-variant-a:hover::after,
+.card-soft-tint:hover::after {
+    opacity: 1;
+}
+
+.card-variant-a:hover,
+.card-soft-tint:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--mc-hover-shadow);
+    border-color: var(--mc-hover-border);
+}
+
+.card-variant-a > *,
+.card-soft-tint > * {
+    position: relative;
+    z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT B — GRADIENT FEATURE HERO CARD
+   -------------------------------------------------------------------------- */
+.card-variant-b,
+.card-feature-gradient {
+    position: relative;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    z-index: 1;
+}
+
+.card-variant-b::before,
+.card-feature-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: var(--mc-feature-normal-bg);
+    opacity: 1;
+    transition: opacity var(--transition-color);
+    pointer-events: none;
+}
+
+.card-variant-b::after,
+.card-feature-gradient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: var(--mc-feature-hover-bg);
+    opacity: 0;
+    transition: opacity var(--transition-color);
+    pointer-events: none;
+}
+
+.card-variant-b:hover::after,
+.card-feature-gradient:hover::after {
+    opacity: 1;
+}
+
+.card-variant-b:hover,
+.card-feature-gradient:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--mc-feature-hover-shadow);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.card-variant-b > *,
+.card-feature-gradient > * {
+    position: relative;
+    z-index: 3;
+}
+
+.card-variant-b .stat-title,
+.card-feature-gradient .stat-title {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.card-variant-b .stat-value,
+.card-feature-gradient .stat-value {
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.card-variant-b .stat-footer,
+.card-feature-gradient .stat-footer {
+    border-top-color: rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* Circular Progress Meter inside Feature Cards */
+.hero-gauge-wrap {
+    margin: 0.65rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.hero-gauge-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: conic-gradient(#10b981 0% 74%, rgba(255, 255, 255, 0.22) 74% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    flex-shrink: 0;
+}
+
+.hero-gauge-inner {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT C — LAYERED TRANSLUCENT GLASS CARD
+   -------------------------------------------------------------------------- */
+.card-variant-c,
+.card-layered-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-3d-card);
+}
+
+[data-bs-theme="dark"] .card-variant-c,
+[data-bs-theme="dark"] .card-layered-glass {
+    background: rgba(16, 25, 46, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-variant-c:hover,
+.card-layered-glass:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-border-hover);
+    box-shadow: var(--shadow-3d-hover);
+}
+
+/* --------------------------------------------------------------------------
+   VARIANT D — CLEAN ENTERPRISE PANEL (TABLES, CHARTS, FORMS)
+   -------------------------------------------------------------------------- */
+.card-variant-d,
+.card-enterprise-panel,
+.table-container-3d {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3d-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card-variant-d:hover,
+.card-enterprise-panel:hover,
+.table-container-3d:hover {
+    box-shadow: var(--shadow-3d-hover);
+}
+
+/* ==========================================================================
+   MULTI-COLOR PAIR IDENTITIES & DYNAMIC HOVER TRANSFORMATION TOKENS
+   ========================================================================== */
+
+/* 1. BLUE: Blue/Cyan -> Hover: Indigo/Purple (Today's Sales) */
+.card-color-sales,
+.card-theme-blue {
+    --mc-normal-bg: linear-gradient(145deg, rgba(2, 132, 199, 0.10) 0%, rgba(6, 182, 212, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(79, 70, 229, 0.14) 0%, rgba(124, 58, 237, 0.08) 100%);
+    --mc-hover-border: rgba(79, 70, 229, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(79, 70, 229, 0.24), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --mc-feature-normal-bg: linear-gradient(145deg, #0284c7 0%, #0369a1 45%, #0891b2 100%);
+    --mc-feature-hover-bg: linear-gradient(145deg, #4f46e5 0%, #6366f1 45%, #7c3aed 100%);
+    --mc-feature-hover-shadow: 0 26px 50px -8px rgba(79, 70, 229, 0.45), 0 8px 20px -4px rgba(79, 70, 229, 0.25);
+    --icon-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.18) 0%, rgba(6, 182, 212, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.22) 0%, rgba(124, 58, 237, 0.16) 100%);
+    --icon-color: #0284c7;
+    --icon-hover-color: #4f46e5;
+}
+
+[data-bs-theme="dark"] .card-color-sales,
+[data-bs-theme="dark"] .card-theme-blue {
+    --mc-normal-bg: linear-gradient(145deg, #0c213a 0%, #0d2745 100%);
+    --mc-hover-bg: linear-gradient(145deg, #181a3e 0%, #201844 100%);
+}
+
+/* 2. PURPLE: Purple/Indigo -> Hover: Blue/Violet (Today's Purchase) */
+.card-color-purchase,
+.card-theme-purple {
+    --mc-normal-bg: linear-gradient(145deg, rgba(124, 58, 237, 0.10) 0%, rgba(79, 70, 229, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(2, 132, 199, 0.13) 0%, rgba(139, 92, 246, 0.08) 100%);
+    --mc-hover-border: rgba(2, 132, 199, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(124, 58, 237, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.18) 0%, rgba(79, 70, 229, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.22) 0%, rgba(139, 92, 246, 0.16) 100%);
+    --icon-color: #7c3aed;
+    --icon-hover-color: #0284c7;
+}
+
+[data-bs-theme="dark"] .card-color-purchase,
+[data-bs-theme="dark"] .card-theme-purple {
+    --mc-normal-bg: linear-gradient(145deg, #1d1436 0%, #15193a 100%);
+    --mc-hover-bg: linear-gradient(145deg, #0d223c 0%, #21163e 100%);
+}
+
+/* 3. EMERALD: Emerald/Green -> Hover: Teal/Cyan (Today's Profit) */
+.card-color-profit,
+.card-theme-green,
+.card-theme-emerald {
+    --mc-normal-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.11) 0%, rgba(22, 163, 74, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(13, 148, 136, 0.14) 0%, rgba(6, 182, 212, 0.08) 100%);
+    --mc-hover-border: rgba(13, 148, 136, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(16, 185, 129, 0.24), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --mc-feature-normal-bg: linear-gradient(145deg, #059669 0%, #10b981 45%, #0d9488 100%);
+    --mc-feature-hover-bg: linear-gradient(145deg, #0d9488 0%, #0891b2 45%, #06b6d4 100%);
+    --mc-feature-hover-shadow: 0 26px 50px -8px rgba(13, 148, 136, 0.45), 0 8px 20px -4px rgba(13, 148, 136, 0.25);
+    --icon-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(22, 163, 74, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(13, 148, 136, 0.22) 0%, rgba(6, 182, 212, 0.16) 100%);
+    --icon-color: #10b981;
+    --icon-hover-color: #0d9488;
+}
+
+[data-bs-theme="dark"] .card-color-profit,
+[data-bs-theme="dark"] .card-theme-green {
+    --mc-normal-bg: linear-gradient(145deg, #0d291e 0%, #0c2b23 100%);
+    --mc-hover-bg: linear-gradient(145deg, #0b282c 0%, #0a2734 100%);
+}
+
+/* 4. ORANGE: Orange/Amber -> Hover: Rose/Orange (Today's Expenses) */
+.card-color-expenses,
+.card-theme-orange {
+    --mc-normal-bg: linear-gradient(145deg, rgba(249, 115, 22, 0.10) 0%, rgba(245, 158, 11, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(244, 63, 94, 0.13) 0%, rgba(249, 115, 22, 0.08) 100%);
+    --mc-hover-border: rgba(244, 63, 94, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(249, 115, 22, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(245, 158, 11, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.22) 0%, rgba(249, 115, 22, 0.16) 100%);
+    --icon-color: #ea580c;
+    --icon-hover-color: #e11d48;
+}
+
+[data-bs-theme="dark"] .card-color-expenses,
+[data-bs-theme="dark"] .card-theme-orange {
+    --mc-normal-bg: linear-gradient(145deg, #2b1f0c 0%, #2f190b 100%);
+    --mc-hover-bg: linear-gradient(145deg, #321118 0%, #301809 100%);
+}
+
+/* 5. CYAN: Cyan/Blue -> Hover: Blue/Indigo (Total Medicines) */
+.card-color-medicines,
+.card-theme-cyan {
+    --mc-normal-bg: linear-gradient(145deg, rgba(6, 182, 212, 0.11) 0%, rgba(2, 132, 199, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(2, 132, 199, 0.14) 0%, rgba(79, 70, 229, 0.08) 100%);
+    --mc-hover-border: rgba(2, 132, 199, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(6, 182, 212, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.18) 0%, rgba(2, 132, 199, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.22) 0%, rgba(79, 70, 229, 0.16) 100%);
+    --icon-color: #0891b2;
+    --icon-hover-color: #0284c7;
+}
+
+[data-bs-theme="dark"] .card-color-medicines,
+[data-bs-theme="dark"] .card-theme-cyan {
+    --mc-normal-bg: linear-gradient(145deg, #09232e 0%, #0d213a 100%);
+    --mc-hover-bg: linear-gradient(145deg, #0d223c 0%, #15193c 100%);
+}
+
+/* 6. VIOLET: Violet/Purple -> Hover: Indigo/Blue (Total Customers) */
+.card-color-customers,
+.card-theme-violet {
+    --mc-normal-bg: linear-gradient(145deg, rgba(139, 92, 246, 0.10) 0%, rgba(124, 58, 237, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(79, 70, 229, 0.14) 0%, rgba(2, 132, 199, 0.08) 100%);
+    --mc-hover-border: rgba(79, 70, 229, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(139, 92, 246, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.18) 0%, rgba(124, 58, 237, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.22) 0%, rgba(2, 132, 199, 0.16) 100%);
+    --icon-color: #8b5cf6;
+    --icon-hover-color: #4f46e5;
+}
+
+[data-bs-theme="dark"] .card-color-customers,
+[data-bs-theme="dark"] .card-theme-violet {
+    --mc-normal-bg: linear-gradient(145deg, #1b1236 0%, #1f113a 100%);
+    --mc-hover-bg: linear-gradient(145deg, #15193c 0%, #0d213a 100%);
+}
+
+/* 7. TEAL: Teal/Cyan -> Hover: Emerald/Teal (Total Suppliers) */
+.card-color-suppliers,
+.card-theme-teal {
+    --mc-normal-bg: linear-gradient(145deg, rgba(13, 148, 136, 0.11) 0%, rgba(6, 182, 212, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(16, 185, 129, 0.14) 0%, rgba(13, 148, 136, 0.08) 100%);
+    --mc-hover-border: rgba(16, 185, 129, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(13, 148, 136, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(13, 148, 136, 0.18) 0%, rgba(6, 182, 212, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(13, 148, 136, 0.16) 100%);
+    --icon-color: #0d9488;
+    --icon-hover-color: #10b981;
+}
+
+[data-bs-theme="dark"] .card-color-suppliers,
+[data-bs-theme="dark"] .card-theme-teal {
+    --mc-normal-bg: linear-gradient(145deg, #0b2829 0%, #0a2530 100%);
+    --mc-hover-bg: linear-gradient(145deg, #0c2b23 0%, #0b2829 100%);
+}
+
+/* 8. INDIGO: Indigo/Blue -> Hover: Purple/Indigo (Total Stock Value) */
+.card-color-stock,
+.card-theme-indigo {
+    --mc-normal-bg: linear-gradient(145deg, rgba(79, 70, 229, 0.11) 0%, rgba(2, 132, 199, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(124, 58, 237, 0.14) 0%, rgba(79, 70, 229, 0.08) 100%);
+    --mc-hover-border: rgba(124, 58, 237, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(79, 70, 229, 0.24), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --mc-feature-normal-bg: linear-gradient(145deg, #3730a3 0%, #4f46e5 50%, #0284c7 100%);
+    --mc-feature-hover-bg: linear-gradient(145deg, #6d28d9 0%, #7c3aed 50%, #4f46e5 100%);
+    --mc-feature-hover-shadow: 0 26px 50px -8px rgba(124, 58, 237, 0.45), 0 8px 20px -4px rgba(79, 70, 229, 0.25);
+    --icon-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.18) 0%, rgba(2, 132, 199, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.22) 0%, rgba(79, 70, 229, 0.16) 100%);
+    --icon-color: #4f46e5;
+    --icon-hover-color: #7c3aed;
+}
+
+[data-bs-theme="dark"] .card-color-stock,
+[data-bs-theme="dark"] .card-theme-indigo {
+    --mc-normal-bg: linear-gradient(145deg, #13183a 0%, #0e203c 100%);
+    --mc-hover-bg: linear-gradient(145deg, #1e1338 0%, #15193c 100%);
+}
+
+/* 9. AMBER: Amber/Orange -> Hover: Orange/Rose (Customer Due) */
+.card-color-customer-due,
+.card-theme-amber {
+    --mc-normal-bg: linear-gradient(145deg, rgba(245, 158, 11, 0.11) 0%, rgba(249, 115, 22, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(249, 115, 22, 0.14) 0%, rgba(244, 63, 94, 0.08) 100%);
+    --mc-hover-border: rgba(249, 115, 22, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(245, 158, 11, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(249, 115, 22, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.22) 0%, rgba(244, 63, 94, 0.16) 100%);
+    --icon-color: #d97706;
+    --icon-hover-color: #ea580c;
+}
+
+[data-bs-theme="dark"] .card-color-customer-due,
+[data-bs-theme="dark"] .card-theme-amber {
+    --mc-normal-bg: linear-gradient(145deg, #2b1e0a 0%, #2f1709 100%);
+    --mc-hover-bg: linear-gradient(145deg, #2f1609 0%, #351017 100%);
+}
+
+/* 10. ORANGE-ROSE: Orange/Rose -> Hover: Red/Orange (Supplier Due) */
+.card-color-supplier-due {
+    --mc-normal-bg: linear-gradient(145deg, rgba(249, 115, 22, 0.11) 0%, rgba(244, 63, 94, 0.05) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(239, 68, 68, 0.14) 0%, rgba(249, 115, 22, 0.08) 100%);
+    --mc-hover-border: rgba(239, 68, 68, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(249, 115, 22, 0.22), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(244, 63, 94, 0.12) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.22) 0%, rgba(249, 115, 22, 0.16) 100%);
+    --icon-color: #ea580c;
+    --icon-hover-color: #ef4444;
+}
+
+[data-bs-theme="dark"] .card-color-supplier-due {
+    --mc-normal-bg: linear-gradient(145deg, #2e1709 0%, #311018 100%);
+    --mc-hover-bg: linear-gradient(145deg, #330f14 0%, #2e1609 100%);
+}
+
+/* 11. AMBER-RED: Amber/Orange -> Hover: Orange/Red (Low Stock) */
+.card-color-low-stock {
+    --mc-normal-bg: linear-gradient(145deg, rgba(245, 158, 11, 0.12) 0%, rgba(249, 115, 22, 0.06) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(249, 115, 22, 0.15) 0%, rgba(239, 68, 68, 0.10) 100%);
+    --mc-hover-border: rgba(239, 68, 68, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(245, 158, 11, 0.24), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(249, 115, 22, 0.14) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.24) 0%, rgba(239, 68, 68, 0.18) 100%);
+    --icon-color: #d97706;
+    --icon-hover-color: #dc2626;
+}
+
+[data-bs-theme="dark"] .card-color-low-stock {
+    --mc-normal-bg: linear-gradient(145deg, #2b1e0a 0%, #2e1709 100%);
+    --mc-hover-bg: linear-gradient(145deg, #301709 0%, #350f14 100%);
+}
+
+/* 12. RED-PURPLE: Red/Rose -> Hover: Crimson/Purple (Out of Stock) */
+.card-color-out-of-stock,
+.card-theme-red {
+    --mc-normal-bg: linear-gradient(145deg, rgba(239, 68, 68, 0.12) 0%, rgba(244, 63, 94, 0.06) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(225, 29, 72, 0.15) 0%, rgba(124, 58, 237, 0.10) 100%);
+    --mc-hover-border: rgba(225, 29, 72, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(239, 68, 68, 0.25), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(244, 63, 94, 0.14) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(225, 29, 72, 0.24) 0%, rgba(124, 58, 237, 0.18) 100%);
+    --icon-color: #dc2626;
+    --icon-hover-color: #be123c;
+}
+
+[data-bs-theme="dark"] .card-color-out-of-stock,
+[data-bs-theme="dark"] .card-theme-red {
+    --mc-normal-bg: linear-gradient(145deg, #300f13 0%, #300f19 100%);
+    --mc-hover-bg: linear-gradient(145deg, #350c17 0%, #250d30 100%);
+}
+
+/* 13. NEAR EXPIRY: Orange/Amber -> Hover: Rose/Orange */
+.card-color-near-expiry {
+    --mc-normal-bg: linear-gradient(145deg, rgba(249, 115, 22, 0.11) 0%, rgba(245, 158, 11, 0.06) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(244, 63, 94, 0.14) 0%, rgba(249, 115, 22, 0.08) 100%);
+    --mc-hover-border: rgba(244, 63, 94, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(249, 115, 22, 0.24), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(245, 158, 11, 0.14) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.24) 0%, rgba(249, 115, 22, 0.18) 100%);
+    --icon-color: #ea580c;
+    --icon-hover-color: #e11d48;
+}
+
+[data-bs-theme="dark"] .card-color-near-expiry {
+    --mc-normal-bg: linear-gradient(145deg, #2e1709 0%, #2b1f0c 100%);
+    --mc-hover-bg: linear-gradient(145deg, #331118 0%, #301709 100%);
+}
+
+/* 14. EXPIRED MEDICINES: Red/Crimson -> Hover: Rose/Purple */
+.card-color-expired {
+    --mc-normal-bg: linear-gradient(145deg, rgba(239, 68, 68, 0.13) 0%, rgba(225, 29, 72, 0.07) 100%);
+    --mc-hover-bg: linear-gradient(145deg, rgba(244, 63, 94, 0.16) 0%, rgba(124, 58, 237, 0.11) 100%);
+    --mc-hover-border: rgba(124, 58, 237, 0.45);
+    --mc-hover-shadow: 0 24px 44px -8px rgba(225, 29, 72, 0.28), 0 8px 18px -4px rgba(15, 23, 42, 0.06);
+    --icon-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(225, 29, 72, 0.14) 100%);
+    --icon-hover-bg: linear-gradient(135deg, rgba(244, 63, 94, 0.24) 0%, rgba(124, 58, 237, 0.18) 100%);
+    --icon-color: #b91c1c;
+    --icon-hover-color: #7c3aed;
+}
+
+[data-bs-theme="dark"] .card-color-expired {
+    --mc-normal-bg: linear-gradient(145deg, #330f14 0%, #350c18 100%);
+    --mc-hover-bg: linear-gradient(145deg, #35101a 0%, #250d32 100%);
+}
+
+/* ==========================================================================
+   DYNAMIC HOVER ICON BOX ANIMATION
+   ========================================================================== */
+.icon-box-3d {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    flex-shrink: 0;
+    position: relative;
+    background: var(--icon-bg);
+    color: var(--icon-color);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-3d-sm);
+    transition: all var(--transition-color);
+}
+
+[data-bs-theme="dark"] .icon-box-3d {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card-variant-a:hover .icon-box-3d,
+.card-soft-tint:hover .icon-box-3d {
+    transform: scale(1.08) rotate(-3deg);
+    background: var(--icon-hover-bg);
+    color: var(--icon-hover-color);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.card-variant-b .icon-box-3d,
+.card-feature-gradient .icon-box-3d {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+}
+
+.card-variant-b:hover .icon-box-3d,
+.card-feature-gradient:hover .icon-box-3d {
+    transform: scale(1.1) rotate(-3deg);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* Tactile 3D Corner Accent Tab */
+.card-3d-accent-tab {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.card-3d-accent-tab::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    right: -24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--icon-color);
+    opacity: 0.22;
+    transition: background var(--transition-color), transform var(--transition-color);
+}
+
+.card-variant-a:hover .card-3d-accent-tab::before,
+.card-soft-tint:hover .card-3d-accent-tab::before {
+    background: var(--icon-hover-color);
+    transform: scale(1.2);
+    opacity: 0.35;
+}
+
+/* Circular Pill-Ring Indicator Badge */
+.pill-ring-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(15, 23, 42, 0.04);
+    transition: all var(--transition-color);
+    letter-spacing: -0.01em;
+}
+
+.card-variant-a:hover .pill-ring-badge,
+.card-soft-tint:hover .pill-ring-badge {
+    border-color: var(--mc-hover-border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Stat Card Structure */
+.stat-card {
+    padding: 1.45rem 1.55rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: var(--radius-lg);
+}
+
+.stat-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color var(--transition-color);
+}
+
+.stat-value {
+    font-size: 1.88rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--text-primary);
+    line-height: 1.15;
+    margin-bottom: 0.55rem;
+}
+
+.card-variant-b .stat-value,
+.card-feature-gradient .stat-value {
+    font-size: 2.2rem;
+}
+
+.stat-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.775rem;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--card-border-outer);
+    padding-top: 0.75rem;
+    margin-top: 0.35rem;
+    transition: color var(--transition-color), border-color var(--transition-color);
+}
+
+/* ==========================================================================
+   NAVIGATION & GLASS NAVBAR
+   ========================================================================== */
+.app-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: width var(--transition-smooth), transform var(--transition-smooth), background-color var(--transition-smooth);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.04);
+}
+
+.sidebar-header {
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.35rem;
+    border-bottom: 1px solid var(--sidebar-border);
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 10px 20px -4px rgba(2, 132, 199, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    flex-shrink: 0;
+    transition: transform var(--transition-base);
+}
+
+.sidebar-brand:hover .brand-icon {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.brand-text-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+}
+
+.sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1.1rem 0.85rem;
+}
+
+.sidebar-body::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar-body::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+}
+
+.sidebar-section-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sidebar-text-muted);
+    padding: 1.1rem 0.85rem 0.4rem 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin-bottom: 3px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-sm);
+    color: var(--sidebar-text);
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all var(--transition-base);
+    white-space: nowrap;
+    position: relative;
+}
+
+.nav-link i {
+    font-size: 1.15rem;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--sidebar-text-muted);
+    transition: color var(--transition-base), transform var(--transition-base);
+}
+
+.nav-link:hover {
+    color: var(--sidebar-hover-text);
+    background-color: var(--sidebar-hover-bg);
+}
+
+.nav-link:hover i {
+    color: var(--color-blue);
+    transform: scale(1.1);
+}
+
+.nav-link.active {
+    color: var(--sidebar-active-text);
+    background: var(--sidebar-active-bg);
+    font-weight: 600;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.nav-link.active i {
+    color: var(--sidebar-active-text);
+}
+
+.nav-link.active::before {
+    content: '';
+    position: absolute;
+    left: -0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 24px;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--sidebar-active-border);
+    box-shadow: 0 0 12px rgba(2, 132, 199, 0.6);
+}
+
+.sidebar-badge {
+    margin-left: auto;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.22rem 0.5rem;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+}
+
+/* Collapsed State (Desktop) */
+body.sidebar-collapsed .app-sidebar {
+    width: var(--sidebar-collapsed-width);
+}
+
+body.sidebar-collapsed .sidebar-brand .brand-text-wrap,
+body.sidebar-collapsed .nav-text,
+body.sidebar-collapsed .sidebar-section-title,
+body.sidebar-collapsed .sidebar-badge {
+    display: none !important;
+}
+
+body.sidebar-collapsed .nav-link {
+    justify-content: center;
+    padding: 0.75rem 0;
+    gap: 0;
+}
+
+body.sidebar-collapsed .nav-link i {
+    font-size: 1.35rem;
+    width: auto;
+}
+
+body.sidebar-collapsed .main-content-wrapper {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* Mobile Drawer */
+@media (max-width: 991.98px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+    }
+    body.sidebar-mobile-show .app-sidebar {
+        transform: translateX(0);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 1035;
+        display: none;
+    }
+    body.sidebar-mobile-show .sidebar-overlay {
+        display: block;
+    }
+}
+
+.main-content-wrapper {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left var(--transition-smooth);
+}
+
+@media (max-width: 991.98px) {
+    .main-content-wrapper {
+        margin-left: 0 !important;
+    }
+}
+
+/* Sticky Glass Navbar */
+.app-navbar {
+    height: var(--navbar-height);
+    background-color: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    padding: 0 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+    box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.03);
+}
+
+.navbar-action-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    box-shadow: var(--shadow-3d-sm);
+    transition: all var(--transition-base);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.navbar-action-btn:hover {
+    color: var(--color-blue);
+    border-color: var(--card-border-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.16);
+}
+
+/* Capsule Search Box */
+.nav-search-bar {
+    position: relative;
+    width: 360px;
+}
+
+.nav-search-bar input {
+    background-color: var(--app-bg);
+    border: 1px solid var(--card-border-outer);
+    border-radius: var(--radius-pill);
+    padding: 0.6rem 3rem 0.6rem 2.6rem;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    width: 100%;
+    transition: all var(--transition-base);
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+}
+
+.nav-search-bar input:focus {
+    outline: none;
+    border-color: var(--color-blue);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.02);
+    background-color: var(--card-bg);
+}
+
+.nav-search-bar .search-icon {
+    position: absolute;
+    left: 0.95rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.nav-search-bar .search-shortcut {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.68rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    color: var(--text-muted);
+    padding: 0.18rem 0.45rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Live Status Pulse Pill */
+.pharmacy-status-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    box-shadow: var(--shadow-3d-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.status-dot-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #10b981;
+    position: relative;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+
+.status-dot-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1.5px solid #10b981;
+    animation: pulseRing 1.8s infinite;
+}
+
+@keyframes pulseRing {
+    0% { transform: scale(0.9); opacity: 0.9; }
+    70% { transform: scale(2.2); opacity: 0; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    flex-shrink: 0;
+}
+
+.app-content {
+    flex: 1;
+    padding: 1.85rem 2.25rem;
+}
+
+@media (max-width: 767.98px) {
+    .app-content {
+        padding: 1.25rem 1rem;
+    }
+}
+
+.app-footer {
+    padding: 1.25rem 2.25rem;
+    border-top: 1px solid var(--card-border-outer);
+    background-color: var(--card-bg);
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.02);
+}
+
+.author-highlight {
+    font-weight: 700;
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    padding: 0.15rem 0.35rem;
+    border-radius: 6px;
+    transition: all var(--transition-base);
+}
+
+.author-highlight:hover {
+    -webkit-text-fill-color: #0284c7;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   3D TABLES & STATUS BADGES
+   ========================================================================== */
+.card-header-clean {
+    padding: 1.35rem 1.6rem;
+    background: transparent;
+    border-bottom: 1px solid var(--card-border-outer);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-title-clean {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    letter-spacing: -0.015em;
+}
+
+.pharmacy-table {
+    width: 100%;
+    margin-bottom: 0;
+    color: var(--text-primary);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.pharmacy-table thead th {
+    background-color: var(--table-header-bg);
+    color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 1.05rem 1.4rem;
+    border-bottom: 1px solid var(--card-border-outer);
+    border-top: none;
+    white-space: nowrap;
+}
+
+.pharmacy-table tbody td {
+    padding: 1.1rem 1.4rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--card-border-outer);
+    font-size: 0.875rem;
+    transition: background-color var(--transition-base);
+}
+
+.pharmacy-table tbody tr:hover td {
+    background-color: var(--table-hover-bg);
+}
+
+.pharmacy-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.category-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--table-header-bg);
+    border: 1px solid var(--card-border-outer);
+    color: var(--text-secondary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Badges with Soft Colors */
+.badge-soft-success {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.75rem;
+}
+
+.badge-soft-danger {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.75rem;
+}
+
+.badge-soft-warning {
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.75rem;
+}
+
+.badge-soft-info {
+    background-color: rgba(6, 182, 212, 0.12);
+    color: #0891b2;
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.75rem;
+}
+
+.badge-soft-primary {
+    background-color: rgba(2, 132, 199, 0.12);
+    color: #0284c7;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.75rem;
+}
+
+.badge-soft-purple {
+    background-color: rgba(124, 58, 237, 0.12);
+    color: #7c3aed;
+    border: 1px solid rgba(124, 58, 237, 0.25);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.75rem;
+}
+
+.badge-soft-secondary {
+    background-color: rgba(100, 116, 139, 0.12);
+    color: #64748b;
+    border: 1px solid rgba(100, 116, 139, 0.25);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    padding: 0.35rem 0.75rem;
+}
+
+/* ==========================================================================
+   BUTTON SYSTEM
+   ========================================================================== */
+.btn-pharmacy-primary {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 1.45rem;
+    box-shadow: 0 8px 18px -2px rgba(2, 132, 199, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    transition: all var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.btn-pharmacy-primary:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -2px rgba(2, 132, 199, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.btn-pharmacy-secondary {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 0.62rem 1.25rem;
+    box-shadow: var(--shadow-3d-sm);
+    transition: all var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.btn-pharmacy-secondary:hover {
+    color: var(--color-blue);
+    border-color: var(--card-border-hover);
+    background-color: var(--sidebar-hover-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* Timeline */
+.activity-timeline {
+    position: relative;
+    padding-left: 28px;
+}
+
+.activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: var(--card-border-outer);
+}
+
+.activity-timeline-item {
+    position: relative;
+    padding-bottom: 1.45rem;
+}
+
+.activity-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.activity-node-icon {
+    position: absolute;
+    left: -28px;
+    top: 2px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    border: 2px solid var(--card-bg);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+/* Modals & Dropdowns */
+.modal-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--modal-shadow);
+    overflow: hidden;
+}
+
+.dropdown-menu {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    border-radius: var(--radius-md);
+    box-shadow: var(--dropdown-shadow);
+    padding: 0.55rem;
+    animation: fadeInDropdown 0.16s ease-out;
+}
+
+@keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-item {
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.9rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.dropdown-item:hover {
+    background-color: var(--sidebar-hover-bg);
+    color: var(--color-blue);
+}
+
+/* Auth Page */
+.auth-page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--app-bg);
+    background-image: var(--app-bg-gradient);
+    background-attachment: fixed;
+    padding: 2.25rem 1.5rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border-outer);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--modal-shadow), inset 0 1px 1px rgba(255, 255, 255, 1);
+    padding: 2.6rem;
+    position: relative;
+}
+
+.dev-credentials-box {
+    background: var(--card-bg-subtle);
+    border: 1px dashed var(--card-border-outer);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    margin-top: 1.6rem;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+/* ==========================================================================
+   LIGHT MODE ONLY — COMPACT TOPBAR & PREMIUM WHITE KPI CARDS SPECIFICATION
+   (Dark Mode is 100% Isolated and Visually Untouched)
+   ========================================================================== */
+
+/* 1. LIGHT MODE NAVBAR: Compact & Non-Crowded (Target 60–64px) */
+[data-bs-theme="light"] .app-navbar,
+:root:not([data-bs-theme="dark"]) .app-navbar {
+    height: 62px;
+    min-height: 62px;
+    padding: 0 1.25rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.02);
+}
+
+[data-bs-theme="light"] .navbar-action-btn,
+:root:not([data-bs-theme="dark"]) .navbar-action-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.88rem;
+    border-radius: 8px;
+}
+
+[data-bs-theme="light"] .nav-search-bar,
+:root:not([data-bs-theme="dark"]) .nav-search-bar {
+    width: 275px;
+}
+
+[data-bs-theme="light"] .nav-search-bar input,
+:root:not([data-bs-theme="dark"]) .nav-search-bar input {
+    height: 36px;
+    padding: 0.35rem 2.4rem 0.35rem 2.2rem;
+    font-size: 0.8rem;
+}
+
+[data-bs-theme="light"] .nav-search-bar .search-icon,
+:root:not([data-bs-theme="dark"]) .nav-search-bar .search-icon {
+    left: 0.75rem;
+    font-size: 0.85rem;
+}
+
+[data-bs-theme="light"] .nav-search-bar .search-shortcut,
+:root:not([data-bs-theme="dark"]) .nav-search-bar .search-shortcut {
+    right: 0.45rem;
+    font-size: 0.62rem;
+    padding: 0.12rem 0.35rem;
+}
+
+[data-bs-theme="light"] .pharmacy-status-pill,
+:root:not([data-bs-theme="dark"]) .pharmacy-status-pill {
+    height: 34px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+    gap: 0.5rem;
+}
+
+[data-bs-theme="light"] .user-avatar,
+:root:not([data-bs-theme="dark"]) .user-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+}
+
+[data-bs-theme="light"] .user-profile-name,
+:root:not([data-bs-theme="dark"]) .user-profile-name {
+    font-size: 13.5px !important;
+    max-width: 130px;
+    line-height: 1.25;
+}
+
+[data-bs-theme="light"] .user-profile-role,
+:root:not([data-bs-theme="dark"]) .user-profile-role {
+    font-size: 10.5px !important;
+    line-height: 1.2;
+}
+
+/* 2. LIGHT MODE KPI CARDS: Clean White Normal State */
+[data-bs-theme="light"] .stat-card,
+:root:not([data-bs-theme="dark"]) .stat-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(226, 232, 240, 0.88) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 14px -3px rgba(15, 23, 42, 0.06), 0 2px 5px -1px rgba(15, 23, 42, 0.03) !important;
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Neutralize the Variant A and Variant B gradient tint layers in normal light mode */
+[data-bs-theme="light"] .stat-card::before,
+:root:not([data-bs-theme="dark"]) .stat-card::before {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+[data-bs-theme="light"] .stat-card::after,
+:root:not([data-bs-theme="dark"]) .stat-card::after {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* Normal Typography & Content Contrast */
+[data-bs-theme="light"] .stat-card .stat-title,
+:root:not([data-bs-theme="dark"]) .stat-card .stat-title {
+    color: #64748b !important;
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: color 220ms ease;
+}
+
+[data-bs-theme="light"] .stat-card .stat-value,
+:root:not([data-bs-theme="dark"]) .stat-card .stat-value {
+    color: #0f172a !important;
+    font-weight: 800;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    text-shadow: none !important;
+    transition: color 220ms ease;
+}
+
+[data-bs-theme="light"] .stat-card .stat-footer,
+:root:not([data-bs-theme="dark"]) .stat-card .stat-footer {
+    border-top: 1px solid rgba(241, 245, 249, 0.95) !important;
+    color: #64748b !important;
+    font-size: 0.75rem;
+    margin-top: 0.85rem;
+    padding-top: 0.7rem;
+    transition: color 220ms ease, border-color 220ms ease;
+}
+
+/* Icon Box in Light Mode Normal State: Distinct Color Accent for Each Card */
+[data-bs-theme="light"] .stat-card .icon-box-3d,
+:root:not([data-bs-theme="dark"]) .stat-card .icon-box-3d {
+    background: var(--icon-bg) !important;
+    color: var(--icon-color) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+    transform: none !important;
+    transition: transform 220ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease, border-color 220ms ease !important;
+}
+
+/* Hero Card (Sales) Normal State Elements in Light Mode */
+[data-bs-theme="light"] .stat-card .hero-gauge-wrap,
+:root:not([data-bs-theme="dark"]) .stat-card .hero-gauge-wrap {
+    color: #0f172a !important;
+}
+
+[data-bs-theme="light"] .stat-card .hero-gauge-circle,
+:root:not([data-bs-theme="dark"]) .stat-card .hero-gauge-circle {
+    background: conic-gradient(#0284c7 0% 74%, #e2e8f0 74% 100%) !important;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.16) !important;
+}
+
+[data-bs-theme="light"] .stat-card .hero-gauge-inner,
+:root:not([data-bs-theme="dark"]) .stat-card .hero-gauge-inner {
+    background: #ffffff !important;
+    color: #0284c7 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-bs-theme="light"] .stat-card .hero-gauge-wrap .small,
+:root:not([data-bs-theme="dark"]) .stat-card .hero-gauge-wrap .small {
+    color: #0f172a !important;
+}
+
+[data-bs-theme="light"] .stat-card .hero-gauge-wrap .opacity-75,
+:root:not([data-bs-theme="dark"]) .stat-card .hero-gauge-wrap .opacity-75 {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
+[data-bs-theme="light"] .stat-card .badge.bg-white.text-primary,
+:root:not([data-bs-theme="dark"]) .stat-card .badge.bg-white.text-primary {
+    background-color: #eff6ff !important;
+    color: #0284c7 !important;
+    border: 1px solid #bfdbfe !important;
+}
+
+/* Profit Card Normal State Badges in Light Mode */
+[data-bs-theme="light"] .stat-card .badge.bg-white.text-success,
+:root:not([data-bs-theme="dark"]) .stat-card .badge.bg-white.text-success {
+    background-color: #ecfdf5 !important;
+    color: #059669 !important;
+    border: 1px solid #a7f3d0 !important;
+}
+
+[data-bs-theme="light"] .stat-card .badge.bg-white.bg-opacity-25,
+:root:not([data-bs-theme="dark"]) .stat-card .badge.bg-white.bg-opacity-25 {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* Pill Ring Badge in Normal State */
+[data-bs-theme="light"] .stat-card .pill-ring-badge,
+:root:not([data-bs-theme="dark"]) .stat-card .pill-ring-badge {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #334155 !important;
+}
+
+/* Subtle corner accent tab in normal state */
+[data-bs-theme="light"] .stat-card .card-3d-accent-tab::before,
+:root:not([data-bs-theme="dark"]) .stat-card .card-3d-accent-tab::before {
+    background: var(--icon-color) !important;
+    opacity: 0.15 !important;
+}
+
+/* 3. LIGHT MODE KPI CARDS: DYNAMIC FULL-CARD COLOR ON HOVER */
+
+/* Generic Hover Mechanics: 3px Lift, Depth, Smooth 220ms Transition */
+[data-bs-theme="light"] .stat-card:hover,
+:root:not([data-bs-theme="dark"]) .stat-card:hover {
+    transform: translateY(-3px) !important;
+}
+
+/* Hover Text Contrast: All Elements Shift Smoothly to White */
+[data-bs-theme="light"] .stat-card:hover .stat-title,
+:root:not([data-bs-theme="dark"]) .stat-card:hover .stat-title {
+    color: rgba(255, 255, 255, 0.94) !important;
+}
+
+[data-bs-theme="light"] .stat-card:hover .stat-value,
+:root:not([data-bs-theme="dark"]) .stat-card:hover .stat-value {
+    color: #ffffff !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.18) !important;
+}
+
+[data-bs-theme="light"] .stat-card:hover .stat-footer,
+:root:not([data-bs-theme="dark"]) .stat-card:hover .stat-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+[data-bs-theme="light"] .stat-card:hover .stat-footer span,
+:root:not([data-bs-theme="dark"]) .stat-card:hover .stat-footer span {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Icon Box Glow & Scale on Hover */
+[data-bs-theme="light"] .stat-card:hover .icon-box-3d,
+:root:not([data-bs-theme="dark"]) .stat-card:hover .icon-box-3d {
+    background: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+    transform: scale(1.08) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Indicator Pill on Hover */
+[data-bs-theme="light"] .stat-card:hover .pill-ring-badge,
+:root:not([data-bs-theme="dark"]) .stat-card:hover .pill-ring-badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    color: #ffffff !important;
+}
+
+[data-bs-theme="light"] .stat-card:hover .pill-ring-badge span,
+:root:not([data-bs-theme="dark"]) .stat-card:hover .pill-ring-badge span {
+    color: #ffffff !important;
+}
+
+/* Hero Card (Sales) Hover Sub-elements */
+[data-bs-theme="light"] .card-color-sales:hover .hero-gauge-circle,
+:root:not([data-bs-theme="dark"]) .card-color-sales:hover .hero-gauge-circle {
+    background: conic-gradient(#ffffff 0% 74%, rgba(255, 255, 255, 0.25) 74% 100%) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+[data-bs-theme="light"] .card-color-sales:hover .hero-gauge-inner,
+:root:not([data-bs-theme="dark"]) .card-color-sales:hover .hero-gauge-inner {
+    background: rgba(15, 23, 42, 0.4) !important;
+    color: #ffffff !important;
+}
+
+[data-bs-theme="light"] .card-color-sales:hover .hero-gauge-wrap,
+:root:not([data-bs-theme="dark"]) .card-color-sales:hover .hero-gauge-wrap,
+[data-bs-theme="light"] .card-color-sales:hover .hero-gauge-wrap .small,
+:root:not([data-bs-theme="dark"]) .card-color-sales:hover .hero-gauge-wrap .small,
+[data-bs-theme="light"] .card-color-sales:hover .hero-gauge-wrap .opacity-75,
+:root:not([data-bs-theme="dark"]) .card-color-sales:hover .hero-gauge-wrap .opacity-75 {
+    color: #ffffff !important;
+}
+
+[data-bs-theme="light"] .card-color-sales:hover .badge.bg-white,
+:root:not([data-bs-theme="dark"]) .card-color-sales:hover .badge.bg-white {
+    background-color: #ffffff !important;
+    color: #0284c7 !important;
+    border-color: #ffffff !important;
+}
+
+/* Profit Card Hover Sub-elements */
+[data-bs-theme="light"] .card-color-profit:hover .badge.bg-white.text-success,
+:root:not([data-bs-theme="dark"]) .card-color-profit:hover .badge.bg-white.text-success {
+    background-color: #ffffff !important;
+    color: #059669 !important;
+    border-color: #ffffff !important;
+}
+
+[data-bs-theme="light"] .card-color-profit:hover .badge.bg-white.bg-opacity-25,
+:root:not([data-bs-theme="dark"]) .card-color-profit:hover .badge.bg-white.bg-opacity-25 {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* 4. INDIVIDUAL 14 KPI CARD HOVER COLOR GRADIENTS */
+
+/* 1. Today's Sales -> Blue/Cyan */
+[data-bs-theme="light"] .card-color-sales:hover,
+:root:not([data-bs-theme="dark"]) .card-color-sales:hover {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 40%, #0891b2 100%) !important;
+    border-color: #0284c7 !important;
+    box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.42), 0 8px 16px -4px rgba(2, 132, 199, 0.25) !important;
+}
+
+/* 2. Today's Purchase -> Purple/Violet */
+[data-bs-theme="light"] .card-color-purchase:hover,
+:root:not([data-bs-theme="dark"]) .card-color-purchase:hover {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 45%, #8b5cf6 100%) !important;
+    border-color: #7c3aed !important;
+    box-shadow: 0 16px 32px -6px rgba(124, 58, 237, 0.42), 0 8px 16px -4px rgba(124, 58, 237, 0.25) !important;
+}
+
+/* 3. Today's Profit -> Emerald/Green */
+[data-bs-theme="light"] .card-color-profit:hover,
+:root:not([data-bs-theme="dark"]) .card-color-profit:hover {
+    background: linear-gradient(135deg, #059669 0%, #10b981 45%, #047857 100%) !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 16px 32px -6px rgba(16, 185, 129, 0.42), 0 8px 16px -4px rgba(16, 185, 129, 0.25) !important;
+}
+
+/* 4. Today's Expenses -> Orange/Amber */
+[data-bs-theme="light"] .card-color-expenses:hover,
+:root:not([data-bs-theme="dark"]) .card-color-expenses:hover {
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 45%, #d97706 100%) !important;
+    border-color: #ea580c !important;
+    box-shadow: 0 16px 32px -6px rgba(234, 88, 12, 0.42), 0 8px 16px -4px rgba(234, 88, 12, 0.25) !important;
+}
+
+/* 5. Total Medicines -> Sky Blue/Cyan */
+[data-bs-theme="light"] .card-color-medicines:hover,
+:root:not([data-bs-theme="dark"]) .card-color-medicines:hover {
+    background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 45%, #06b6d4 100%) !important;
+    border-color: #0ea5e9 !important;
+    box-shadow: 0 16px 32px -6px rgba(14, 165, 233, 0.42), 0 8px 16px -4px rgba(14, 165, 233, 0.25) !important;
+}
+
+/* 6. Total Customers -> Purple */
+[data-bs-theme="light"] .card-color-customers:hover,
+:root:not([data-bs-theme="dark"]) .card-color-customers:hover {
+    background: linear-gradient(135deg, #6b21a8 0%, #8b5cf6 50%, #9333ea 100%) !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 16px 32px -6px rgba(139, 92, 246, 0.42), 0 8px 16px -4px rgba(139, 92, 246, 0.25) !important;
+}
+
+/* 7. Total Suppliers -> Teal */
+[data-bs-theme="light"] .card-color-suppliers:hover,
+:root:not([data-bs-theme="dark"]) .card-color-suppliers:hover {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 45%, #14b8a6 100%) !important;
+    border-color: #0d9488 !important;
+    box-shadow: 0 16px 32px -6px rgba(13, 148, 136, 0.42), 0 8px 16px -4px rgba(13, 148, 136, 0.25) !important;
+}
+
+/* 8. Total Stock Value -> Indigo/Blue */
+[data-bs-theme="light"] .card-color-stock:hover,
+:root:not([data-bs-theme="dark"]) .card-color-stock:hover {
+    background: linear-gradient(135deg, #3730a3 0%, #4f46e5 45%, #2563eb 100%) !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 16px 32px -6px rgba(79, 70, 229, 0.45), 0 8px 16px -4px rgba(79, 70, 229, 0.25) !important;
+}
+
+/* 9. Customer Due -> Amber/Orange */
+[data-bs-theme="light"] .card-color-customer-due:hover,
+:root:not([data-bs-theme="dark"]) .card-color-customer-due:hover {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 45%, #ea580c 100%) !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 16px 32px -6px rgba(245, 158, 11, 0.42), 0 8px 16px -4px rgba(245, 158, 11, 0.25) !important;
+}
+
+/* 10. Supplier Due -> Coral/Orange-Red */
+[data-bs-theme="light"] .card-color-supplier-due:hover,
+:root:not([data-bs-theme="dark"]) .card-color-supplier-due:hover {
+    background: linear-gradient(135deg, #c2410c 0%, #ea580c 40%, #e11d48 100%) !important;
+    border-color: #ea580c !important;
+    box-shadow: 0 16px 32px -6px rgba(234, 88, 12, 0.42), 0 8px 16px -4px rgba(225, 29, 72, 0.25) !important;
+}
+
+/* 11. Low Stock Items -> Orange */
+[data-bs-theme="light"] .card-color-low-stock:hover,
+:root:not([data-bs-theme="dark"]) .card-color-low-stock:hover {
+    background: linear-gradient(135deg, #c2410c 0%, #f97316 50%, #fb923c 100%) !important;
+    border-color: #f97316 !important;
+    box-shadow: 0 16px 32px -6px rgba(249, 115, 22, 0.42), 0 8px 16px -4px rgba(249, 115, 22, 0.25) !important;
+}
+
+/* 12. Out of Stock -> Red/Crimson */
+[data-bs-theme="light"] .card-color-out-of-stock:hover,
+:root:not([data-bs-theme="dark"]) .card-color-out-of-stock:hover {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #e11d48 100%) !important;
+    border-color: #dc2626 !important;
+    box-shadow: 0 16px 32px -6px rgba(220, 38, 38, 0.45), 0 8px 16px -4px rgba(220, 38, 38, 0.25) !important;
+}
+
+/* 13. Near Expiry -> Gold/Amber */
+[data-bs-theme="light"] .card-color-near-expiry:hover,
+:root:not([data-bs-theme="dark"]) .card-color-near-expiry:hover {
+    background: linear-gradient(135deg, #b45309 0%, #d97706 45%, #eab308 100%) !important;
+    border-color: #d97706 !important;
+    box-shadow: 0 16px 32px -6px rgba(217, 119, 6, 0.42), 0 8px 16px -4px rgba(234, 179, 8, 0.25) !important;
+}
+
+/* 14. Expired Medicines -> Burgundy/Red */
+[data-bs-theme="light"] .card-color-expired:hover,
+:root:not([data-bs-theme="dark"]) .card-color-expired:hover {
+    background: linear-gradient(135deg, #701a28 0%, #9f1239 45%, #be123c 100%) !important;
+    border-color: #9f1239 !important;
+    box-shadow: 0 16px 32px -6px rgba(159, 18, 57, 0.45), 0 8px 16px -4px rgba(190, 18, 60, 0.25) !important;
+}
+
+/* ==========================================================================
+   DARK MODE COMPACT TOPBAR & TYPOGRAPHY SPECIFICATION
+   (Matches Light Mode Dimensions, Sizing, Gaps, and Font Sizes — Colors Untouched)
+   ========================================================================== */
+
+[data-bs-theme="dark"] .app-navbar {
+    height: 62px !important;
+    min-height: 62px !important;
+    padding: 0 1.25rem;
+}
+
+[data-bs-theme="dark"] .navbar-action-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.88rem;
+    border-radius: 8px;
+}
+
+[data-bs-theme="dark"] .nav-search-bar {
+    width: 275px;
+}
+
+[data-bs-theme="dark"] .nav-search-bar input {
+    height: 36px;
+    padding: 0.35rem 2.4rem 0.35rem 2.2rem;
+    font-size: 0.8rem;
+}
+
+[data-bs-theme="dark"] .nav-search-bar .search-icon {
+    left: 0.75rem;
+    font-size: 0.85rem;
+}
+
+[data-bs-theme="dark"] .nav-search-bar .search-shortcut {
+    right: 0.45rem;
+    font-size: 0.62rem;
+    padding: 0.12rem 0.35rem;
+}
+
+[data-bs-theme="dark"] .pharmacy-status-pill {
+    height: 34px !important;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+    gap: 0.5rem;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+[data-bs-theme="dark"] .pharmacy-status-pill .status-dot-pulse {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+}
+
+[data-bs-theme="dark"] .pharmacy-status-pill > span.fw-semibold {
+    font-size: 12.5px;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+[data-bs-theme="dark"] .pharmacy-status-pill > span.small {
+    font-size: 10.5px;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+[data-bs-theme="dark"] .pharmacy-status-pill .bi-shield-check {
+    font-size: 0.75rem;
+}
+
+[data-bs-theme="dark"] .user-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+}
+
+[data-bs-theme="dark"] .user-profile-name {
+    font-size: 13.5px !important;
+    max-width: 130px;
+    line-height: 1.25;
+}
+
+[data-bs-theme="dark"] .user-profile-role {
+    font-size: 10.5px !important;
+    line-height: 1.2;
+}
+
+
